@@ -6,5 +6,4 @@ const productSchema = new mongoose.Schema({
   sku: { type: String, required: true, unique: true },
   createdAt: { type: Date, default: Date.now }
 });
-
 module.exports = mongoose.model('Product', productSchema);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Typography, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Chip, Modal, TextField, Grid } from '@mui/material';
+import { Box, Typography, Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Chip, Modal, TextField, Grid, Switch, FormControlLabel } from '@mui/material';
 import { Plus, Edit } from 'lucide-react';
 import api from '../api/axios';
 
@@ -81,10 +81,10 @@ const WarehouseManagement = () => {
                 <TableCell>{w.city}</TableCell>
                 <TableCell>{w.capacity}</TableCell>
                 <TableCell>
-                  <Chip 
-                    label={w.activeStatus ? 'Active' : 'Inactive'} 
-                    color={w.activeStatus ? 'success' : 'error'} 
-                    size="small" 
+                  <Chip
+                    label={w.activeStatus ? 'Active' : 'Inactive'}
+                    color={w.activeStatus ? 'success' : 'error'}
+                    size="small"
                   />
                 </TableCell>
                 <TableCell align="right">
@@ -111,23 +111,35 @@ const WarehouseManagement = () => {
             <Grid container spacing={2}>
               <Grid item xs={12}>
                 <TextField fullWidth label="Warehouse Name" required
-                  value={formData.warehouseName} onChange={e => setFormData({...formData, warehouseName: e.target.value})} />
+                  value={formData.warehouseName} onChange={e => setFormData({ ...formData, warehouseName: e.target.value })} />
               </Grid>
               <Grid item xs={12}>
                 <TextField fullWidth label="City" required
-                  value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} />
+                  value={formData.city} onChange={e => setFormData({ ...formData, city: e.target.value })} />
               </Grid>
               <Grid item xs={6}>
                 <TextField fullWidth label="Latitude" type="number" required inputProps={{ step: "any" }}
-                  value={formData.latitude} onChange={e => setFormData({...formData, latitude: e.target.value})} />
+                  value={formData.latitude} onChange={e => setFormData({ ...formData, latitude: e.target.value })} />
               </Grid>
               <Grid item xs={6}>
                 <TextField fullWidth label="Longitude" type="number" required inputProps={{ step: "any" }}
-                  value={formData.longitude} onChange={e => setFormData({...formData, longitude: e.target.value})} />
+                  value={formData.longitude} onChange={e => setFormData({ ...formData, longitude: e.target.value })} />
               </Grid>
               <Grid item xs={12}>
                 <TextField fullWidth label="Capacity" type="number" required
-                  value={formData.capacity} onChange={e => setFormData({...formData, capacity: e.target.value})} />
+                  value={formData.capacity} onChange={e => setFormData({ ...formData, capacity: e.target.value })} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={formData.activeStatus}
+                      onChange={e => setFormData({ ...formData, activeStatus: e.target.checked })}
+                      color="primary"
+                    />
+                  }
+                  label="Active Status"
+                />
               </Grid>
             </Grid>
             <Box sx={{ mt: 3, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
